@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HOLE19 — "editorial" redesign layer (loaded after style.css)
+   Birdie Square — "editorial" redesign layer (loaded after style.css)
    Warm ivory/sand palette, light serif display type, photo-led sections.
    ========================================================================== */
 :root {
@@ -91,9 +91,9 @@ h1, h2, h3, h4 { font-weight: 400; }
   color: #fff;
   line-height: 1.05;
 }
-.hero-mark { display: block; width: clamp(78px, 8vw, 104px); height: auto; margin: 0 auto 26px; filter: drop-shadow(0 8px 26px rgba(0,0,0,0.45)); }
+.hero-mark { display: block; width: clamp(132px, 14vw, 190px); height: auto; margin: 0 auto 26px; filter: drop-shadow(0 8px 26px rgba(0,0,0,0.45)); }
 .hero h1 { line-height: 0; }
-.hero-wordmark { display: block; width: clamp(210px, 29vw, 390px); height: auto; margin: 0 auto; filter: drop-shadow(0 6px 22px rgba(0,0,0,0.4)); }
+.hero-wordmark { display: block; width: clamp(270px, 40vw, 540px); height: auto; margin: 0 auto; filter: drop-shadow(0 6px 22px rgba(0,0,0,0.4)); }
 .hero .hero-tagline {
   font-family: var(--font-head);
   font-weight: 300;
@@ -253,3 +253,43 @@ h1, h2, h3, h4 { font-weight: 400; }
 .mi-opt { display: inline-block; padding: 5px 12px; font-size: 12.5px; line-height: 1.3; color: var(--ink); border: 1px solid var(--gold); border-radius: 4px; background: rgba(183, 155, 104, 0.08); }
 .mi-opts { align-items: center; }
 .mi-opt-sep { color: var(--gold-deep); opacity: 0.7; font-size: 13px; }
+
+/* Birdie Square horizontal logo is wider than the old one — keep the header on one line */
+@media (max-width: 1100px) { .brand img.brand-logo-h { height: 36px; } .site-header.scrolled .brand img.brand-logo-h { height: 32px; } }
+@media (max-width: 560px)  { .brand img.brand-logo-h { height: 28px; } .site-header.scrolled .brand img.brand-logo-h { height: 26px; } }
+@media (max-width: 400px)  { .brand img.brand-logo-h { height: 24px; } .site-header.scrolled .brand img.brand-logo-h { height: 24px; } }
+
+/* ---------- hero CTA: calm solid Book button + Rates / Menu row ---------- */
+.hero-cta { flex-direction: column; align-items: center; gap: 14px; }
+.hero-cta .btn-gold {
+  background: #d8c9a4;               /* muted champagne, solid (no gradient) */
+  border: 1px solid #d8c9a4;
+  color: var(--green-900);
+  box-shadow: none;
+  text-shadow: none;
+  min-width: 0; width: 232px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 13.5px; font-weight: 600; letter-spacing: 0.22em;
+}
+.hero-cta .btn-gold:hover { background: #e4d7b6; border-color: #e4d7b6; transform: translateY(-1px); box-shadow: none; }
+.hero-cta-sub { display: flex; gap: 10px; justify-content: center; width: 232px; }
+.hero-cta .hero-cta-sub .btn {
+  flex: 1 1 0; min-width: 0;
+  padding: 10px 8px;
+  border-radius: 8px;
+  font-size: 12.5px; font-weight: 500; letter-spacing: 0.1em;
+  white-space: nowrap;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.5);
+  color: #fff;
+  box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.hero-cta .hero-cta-sub .btn:hover { background: rgba(255,255,255,0.14); border-color: #fff; transform: none; box-shadow: none; }
+@media (max-width: 560px) {
+  .hero .hero-tagline { margin: 20px 0 16px; }
+  .hero p.desc { margin-bottom: 24px; }
+  .hero-cta { align-items: center; gap: 10px; }
+  .hero-cta .btn-gold, .hero-cta-sub { width: min(260px, 100%); }
+}

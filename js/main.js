@@ -1,4 +1,4 @@
-// HOLE19 GOLF LOUNGE — site interactions
+// BIRDIE SQUARE GOLF LOUNGE — site interactions
 document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- Promo popup (tournament poster) ---------- */
@@ -293,7 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- Online booking pop-up ---------- */
   // The booking form is served by the booking server; it opens here in a frame, in the site's current language.
-  const BOOKING_URL = 'https://booking.hole19golflounge.com/book';
+  const BOOKING_URL = 'https://booking.birdiesquaregolf.com/book';
   const bookingModal = document.getElementById('bookingModal');
   const bookingFrame = document.getElementById('bookingFrame');
   let lastFocus = null;
@@ -318,7 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-booking]').forEach((el) => el.addEventListener('click', openBooking));
     bookingModal.querySelectorAll('[data-booking-close]').forEach((el) => el.addEventListener('click', closeBooking));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !bookingModal.hidden) closeBooking(); });
-    if (location.hash === '#book') openBooking(); // shareable link: hole19golflounge.com/#book
+    if (location.hash === '#book') openBooking(); // shareable link: www.birdiesquaregolf.com/#book
   }
 
 });

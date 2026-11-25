@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HOLE19 GOLF LOUNGE — Stylesheet
+   BIRDIE SQUARE GOLF LOUNGE — Stylesheet
    Tone: Oatmeal / cream (bright) base, Main color #062f06 (deep green) mixed
    throughout as brand accent, with gold as a luxury highlight.
 
@@ -1340,7 +1340,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; line-height: 1
 }
 
 /* ==========================================================================
-   Online booking pop-up (form served by booking.hole19golflounge.com)
+   Online booking pop-up (form served by booking.birdiesquaregolf.com)
    ========================================================================== */
 .booking-modal { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 24px; }
 .booking-modal[hidden] { display: none; }

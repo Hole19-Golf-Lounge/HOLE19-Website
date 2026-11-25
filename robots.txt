@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hole19golflounge.com/sitemap.xml
+Sitemap: https://www.birdiesquaregolf.com/sitemap.xml
