@@ -293,3 +293,9 @@ h1, h2, h3, h4 { font-weight: 400; }
   .hero-cta { align-items: center; gap: 10px; }
   .hero-cta .btn-gold, .hero-cta-sub { width: min(260px, 100%); }
 }
+
+/* Korean mode: Korean names lead, English follows small; tighter tracking for Hangul in tabs/subheads */
+html[data-lang="ko"] .menu-tab > .lang-ko,
+html[data-lang="ko"] .menu-subhead > .lang-ko { letter-spacing: 0.04em; }
+html[data-lang="ko"] .menu-tab > .lang-ko .mi-kr,
+html[data-lang="ko"] .menu-subhead > .lang-ko .mi-kr { letter-spacing: 0.02em; }
