@@ -1102,6 +1102,9 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; line-height: 1
   flex-wrap: wrap; gap: 10px;
 }
 .footer-bottom .fmark { display: flex; align-items: center; gap: 8px; }
+.footer-legal { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.footer-legal a { color: rgba(245,241,230,0.7); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.footer-legal a:hover { opacity: .8; }
 .footer-bottom .fmark img.brand-logo-h { width: auto; height: 15px; opacity: 0.8; }
 
 /* ==========================================================================
