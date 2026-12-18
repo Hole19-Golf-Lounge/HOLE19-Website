@@ -1,0 +1,40 @@
+/* ==========================================================================
+   Christmas touches (seasonal) — santa hat on the logo bird, light snowfall,
+   wreaths in the dark-green corners. Active only while <html class="xmas">
+   is set by js/xmas.js (Nov 25 – Jan 6, or ?xmas=1 for testing).
+   To remove for good: delete this file, js/xmas.js, assets/xmas-*.svg and the
+   two tags in index.html.
+   ========================================================================== */
+
+/* ---- Snow (canvas is created by js/xmas.js) ---- */
+#xmasSnow {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 900;
+}
+
+/* ---- Santa hat ---- */
+.xmas-mark-wrap { position: relative; display: block; width: clamp(132px, 14vw, 190px); margin: 0 auto 26px; }
+.xmas-mark-wrap .hero-mark { width: 100%; margin: 0; }
+.xmas-hat { position: absolute; display: block; pointer-events: none; aspect-ratio: 369 / 342; background: url(../assets/xmas-hat.png) center / contain no-repeat; }
+/* hat cut out of the owner-supplied logo; positions measured from that artwork (hero icon 1173×975) */
+.xmas-mark-wrap .xmas-hat { width: 31.46%; left: 48.94%; top: 1.45%; }
+/* horizontal logo (1033×168) */
+.brand.xmas-has-hat { position: relative; }
+.brand.xmas-has-hat .xmas-hat { width: 6.26%; left: 9.66%; top: 0.43%; }
+
+/* ---- Wreaths in dark-green corners ---- */
+.xmas-corner-host { position: relative; overflow: hidden; }
+.xmas-corner-host > .container { position: relative; z-index: 2; }
+.xmas-wreath {
+  position: absolute; width: clamp(96px, 11vw, 168px); height: auto;
+  pointer-events: none; opacity: .92; z-index: 1;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,.3));
+}
+.xmas-wreath.tl { left: -34px;  top: -34px;  transform: rotate(-12deg); }
+.xmas-wreath.tr { right: -34px; top: -34px;  transform: scaleX(-1) rotate(-12deg); }
+@media (max-width: 560px) {
+  .xmas-wreath { width: 84px; }
+  .xmas-wreath.tl { left: -28px; top: -28px; }
+  .xmas-wreath.tr { right: -28px; top: -28px; }
+}
+@media print { #xmasSnow, .xmas-wreath, .xmas-hat { display: none !important; } }
