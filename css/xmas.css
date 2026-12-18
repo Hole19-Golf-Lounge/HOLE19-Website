@@ -38,3 +38,25 @@
   .xmas-wreath.tr { right: -28px; top: -28px; }
 }
 @media print { #xmasSnow, .xmas-wreath, .xmas-hat { display: none !important; } }
+
+/* ==========================================================================
+   Christmas palette — pine green & burgundy replace the gold accents.
+   Scoped to html.xmas, so it disappears with the rest of the season styling.
+   ========================================================================== */
+html.xmas {
+  --green-900: #03200f; --green-800: #06301a; --green-700: #0b4023; --green-600: #12532e;
+  --gold: #8e2a3b; --gold-deep: #7d1f31; --gold-dark: #6b1727;
+  --accent-red: #8e2a3b;
+}
+/* solid / gradient gold buttons -> burgundy */
+.xmas .btn-gold { background: linear-gradient(135deg, #a8374b, #8e2a3b 60%, #6b1727); color: #fff; box-shadow: 0 10px 30px rgba(142,42,59,.28); }
+.xmas .btn-gold:hover { box-shadow: 0 14px 34px rgba(142,42,59,.42); }
+.xmas .hero-cta .btn-gold { background: #8e2a3b; border-color: #8e2a3b; color: #fbf3ea; box-shadow: none; }
+.xmas .hero-cta .btn-gold:hover { background: #a3344a; border-color: #a3344a; }
+.xmas .site-header.scrolled .header-actions .btn-gold { background: linear-gradient(135deg, #a8374b, #8e2a3b 60%, #6b1727); border-color: rgba(255,255,255,.35); color: #fff; }
+/* gold-tinted hairlines / washes -> burgundy tint */
+.xmas .site-header.scrolled { border-bottom-color: rgba(142,42,59,.22); }
+.xmas .reviews-photos, .xmas .visit-map, .xmas .rate-card, .xmas .member-pass-card, .xmas .membership-card { border-color: rgba(142,42,59,.28); }
+.xmas .social-row a:hover { background: rgba(142,42,59,.08); }
+.xmas .mi-opt { background: rgba(142,42,59,.06); }
+.xmas .menu-item .mi-tag.mi-tag-new { color: #fff; }
