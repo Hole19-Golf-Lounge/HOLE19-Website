@@ -1,31 +1,48 @@
 // BIRDIE SQUARE GOLF LOUNGE — site interactions
 document.addEventListener('DOMContentLoaded', () => {
 
-  /* ---------- Promo popup (rebranding notice poster) ---------- */
-  // To switch the popup off, set this to false.
+  /* ---------- Promo popup: stack of posters (rebrand notice → price drop → lucky draw) ---------- */
+  // To switch the popups off, set this to false.
   const PROMO_ENABLED = true;
   const promoModal = PROMO_ENABLED ? document.getElementById('promoModal') : null;
-  // New key per poster, so an old "don't show" from the tournament poster doesn't hide this one.
-  const promoSnoozeKey = 'bs_rebrand_promo_snooze_until';
+  // New key for the poster stack, so an old snooze of the rebrand-only popup doesn't hide it.
+  const promoSnoozeKey = 'bs_promo_stack_snooze_until';
   const PROMO_SNOOZE_MS = 4 * 60 * 60 * 1000; // "Don't show for 4 hours"
 
   if (promoModal) {
+    const stack = document.getElementById('promoStack');
+    const cards = Array.from(stack.querySelectorAll('.promo-card'));
+
     const isSnoozed = () => {
       let snoozeUntil = 0;
       try { snoozeUntil = parseInt(localStorage.getItem(promoSnoozeKey), 10) || 0; } catch (e) {}
       return Date.now() <= snoozeUntil;
     };
 
-    if (!isSnoozed()) {
+    /* Lay the open cards out as a stack: depth 0 = front, 1 and 2 peek out to the bottom-right. */
+    const layout = () => {
+      const open = cards.filter(c => !c.classList.contains('is-closed'));
+      cards.forEach(c => c.removeAttribute('data-depth'));
+      open.forEach((c, i) => c.setAttribute('data-depth', String(i)));
+      const top = open[0];
+      stack.dataset.top = top ? top.dataset.kind : '';
+      promoModal.dataset.top = top ? top.dataset.kind : '';
+      return open.length;
+    };
+    const openStack = () => {
+      cards.forEach(c => c.classList.remove('is-closed', 'is-leaving'));
+      layout();
       promoModal.classList.add('open');
-    }
+    };
 
-    /* Header logo → reopen the popup (unless snoozed) when returning home */
+    if (!isSnoozed()) openStack();
+
+    /* Header logo → reopen the popups (unless snoozed) when returning home */
     document.getElementById('headerLogoLink')?.addEventListener('click', () => {
-      if (!isSnoozed()) promoModal.classList.add('open');
+      if (!isSnoozed() && !promoModal.classList.contains('open')) openStack();
     });
 
-    /* Flag toggle: switches the poster image and the footer buttons' language.
+    /* Flags (rebrand poster only): switch its language and the footer buttons' language.
        Starts in the site's saved language (EN by default). */
     const posterImg = document.getElementById('promoPosterImg');
     const flagBtns = document.querySelectorAll('.promo-flag-btn');
@@ -43,29 +60,29 @@ document.addEventListener('DOMContentLoaded', () => {
     setPromoLang(promoStartLang);
     flagBtns.forEach(btn => btn.addEventListener('click', () => setPromoLang(btn.dataset.lang)));
 
-    const closePromo = () => promoModal.classList.remove('open');
-    const snoozePromo = () => {
+    /* Close = close the poster on top; the next one comes forward. The last one closes the window. */
+    let closing = false;
+    const closeTop = () => {
+      if (closing) return;
+      const top = cards.find(c => !c.classList.contains('is-closed'));
+      if (!top) { promoModal.classList.remove('open'); return; }
+      closing = true;
+      top.classList.add('is-leaving');
+      setTimeout(() => {
+        top.classList.add('is-closed');
+        top.classList.remove('is-leaving');
+        closing = false;
+        if (layout() === 0) promoModal.classList.remove('open');
+      }, 260);
+    };
+    const snoozeAll = () => {
       try { localStorage.setItem(promoSnoozeKey, String(Date.now() + PROMO_SNOOZE_MS)); } catch (e) {}
-      closePromo();
+      promoModal.classList.remove('open');
     };
 
-    document.getElementById('promoModalClose')?.addEventListener('click', closePromo);
-    document.getElementById('promoModalSnooze')?.addEventListener('click', snoozePromo);
-    document.getElementById('promoModalBackdrop')?.addEventListener('click', closePromo);
-
-    /* Fullscreen poster lightbox */
-    const promoLightbox = document.getElementById('promoLightbox');
-    const promoLightboxImg = document.getElementById('promoLightboxImg');
-    posterImg?.addEventListener('click', () => {
-      promoLightboxImg.src = posterImg.src;
-      promoLightboxImg.alt = posterImg.alt;
-      promoLightbox.classList.add('open');
-    });
-    const closeLightbox = () => promoLightbox.classList.remove('open');
-    document.getElementById('promoLightboxClose')?.addEventListener('click', closeLightbox);
-    promoLightbox?.addEventListener('click', (e) => {
-      if (e.target === promoLightbox) closeLightbox();
-    });
+    document.getElementById('promoModalClose')?.addEventListener('click', closeTop);
+    document.getElementById('promoModalSnooze')?.addEventListener('click', snoozeAll);
+    document.getElementById('promoModalBackdrop')?.addEventListener('click', closeTop);
   }
 
   /* ---------- Header scroll state ---------- */
