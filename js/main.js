@@ -1,11 +1,13 @@
 // BIRDIE SQUARE GOLF LOUNGE — site interactions
 document.addEventListener('DOMContentLoaded', () => {
 
-  /* ---------- Promo popup (tournament poster) ---------- */
-  // Tournament poster popup is switched off. To bring it back, set this to true.
-  const PROMO_ENABLED = false;
+  /* ---------- Promo popup (rebranding notice poster) ---------- */
+  // To switch the popup off, set this to false.
+  const PROMO_ENABLED = true;
   const promoModal = PROMO_ENABLED ? document.getElementById('promoModal') : null;
-  const promoSnoozeKey = 'hole19_promo_snooze_until';
+  // New key per poster, so an old "don't show" from the tournament poster doesn't hide this one.
+  const promoSnoozeKey = 'bs_rebrand_promo_snooze_until';
+  const PROMO_SNOOZE_MS = 4 * 60 * 60 * 1000; // "Don't show for 4 hours"
 
   if (promoModal) {
     const isSnoozed = () => {
@@ -23,20 +25,27 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!isSnoozed()) promoModal.classList.add('open');
     });
 
-    /* Flag toggle: EN default, switch poster image by language */
+    /* Flag toggle: switches the poster image and the footer buttons' language.
+       Starts in the site's saved language (EN by default). */
     const posterImg = document.getElementById('promoPosterImg');
     const flagBtns = document.querySelectorAll('.promo-flag-btn');
-    flagBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const lang = btn.dataset.lang;
-        if (posterImg && posterImg.dataset[lang]) posterImg.src = posterImg.dataset[lang];
-        flagBtns.forEach(b => b.classList.toggle('active', b === btn));
-      });
-    });
+    const setPromoLang = (lang) => {
+      if (posterImg && posterImg.dataset[lang]) {
+        posterImg.src = posterImg.dataset[lang];
+        const alt = posterImg.dataset[lang === 'ko' ? 'altKo' : 'altEn'];
+        if (alt) posterImg.alt = alt;
+      }
+      promoModal.dataset.promoLang = lang;
+      flagBtns.forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    };
+    let promoStartLang = 'en';
+    try { promoStartLang = localStorage.getItem('hole19_lang') === 'ko' ? 'ko' : 'en'; } catch (e) {}
+    setPromoLang(promoStartLang);
+    flagBtns.forEach(btn => btn.addEventListener('click', () => setPromoLang(btn.dataset.lang)));
 
     const closePromo = () => promoModal.classList.remove('open');
     const snoozePromo = () => {
-      try { localStorage.setItem(promoSnoozeKey, String(Date.now() + 2 * 60 * 60 * 1000)); } catch (e) {}
+      try { localStorage.setItem(promoSnoozeKey, String(Date.now() + PROMO_SNOOZE_MS)); } catch (e) {}
       closePromo();
     };
 

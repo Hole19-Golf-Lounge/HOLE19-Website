@@ -1277,6 +1277,10 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; line-height: 1
   transition: var(--transition);
 }
 .promo-text-link:hover { color: var(--cream); }
+/* popup footer follows the flag the visitor picked, not the site language */
+.promo-modal[data-promo-lang="en"] .promo-ko,
+.promo-modal[data-promo-lang="ko"] .promo-en { display: none; }
+.promo-modal[data-promo-lang="ko"] .promo-text-link { font-family: var(--font-head); font-size: 12px; letter-spacing: 0.02em; }
 
 /* Fullscreen poster lightbox */
 .promo-lightbox {

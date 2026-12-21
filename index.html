@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@200;300;400;500;600;700;800&family=Luckiest+Guy&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=74">
+<link rel="stylesheet" href="css/style.css?v=75">
 <link rel="stylesheet" href="css/redesign.css?v=35">
 <link rel="stylesheet" href="css/xmas.css?v=6">
 </head>
@@ -36,7 +36,8 @@
 
 <!-- ===================== PROMO POPUP ===================== -->
 <!-- Flag icons: assets/flag-us.svg, assets/flag-kr.svg — Twemoji graphics, CC-BY 4.0, https://github.com/twitter/twemoji -->
-<div class="promo-modal" id="promoModal">
+<!-- Current poster: rebranding notice (HOLE19 → Birdie Square). Source: ~/Desktop/SCREEN/rebrand-poster/poster.html -->
+<div class="promo-modal" id="promoModal" data-promo-lang="en">
   <div class="promo-modal-backdrop" id="promoModalBackdrop"></div>
   <div class="promo-modal-content">
     <div class="promo-lang-switch">
@@ -45,18 +46,21 @@
     </div>
     <div class="promo-poster-wrap">
       <img
-        src="assets/Tournament-EN.jpg"
-        data-en="assets/Tournament-EN.jpg"
-        data-ko="assets/Tournament-KO.jpg"
-        alt="Birdie Square Screen Golf Team Tournament poster"
+        src="assets/Rebrand-EN.jpg"
+        data-en="assets/Rebrand-EN.jpg"
+        data-ko="assets/Rebrand-KO.jpg"
+        data-alt-en="HOLE19 Golf Lounge is now Birdie Square Golf Lounge. Same place, same team, even better service. Memberships and gift cards remain valid."
+        data-alt-ko="HOLE19 골프라운지가 버디스퀘어 골프라운지로 이름을 바꿨습니다. 같은 자리, 같은 사람들, 더 좋은 서비스로 모시겠습니다. 기존 회원권과 기프트카드는 그대로 사용 가능합니다."
+        alt="HOLE19 Golf Lounge is now Birdie Square Golf Lounge. Same place, same team, even better service. Memberships and gift cards remain valid."
+        width="1080" height="1440"
         class="promo-poster"
         id="promoPosterImg">
       <div class="promo-modal-footer">
         <button class="promo-text-link" id="promoModalSnooze" type="button">
-          <span class="lang-en">Don't show for 2 hours</span><span class="lang-ko">2시간 동안 보지 않기</span>
+          <span class="promo-en">Don't show for 4 hours</span><span class="promo-ko">4시간 동안 보지 않기</span>
         </button>
         <button class="promo-text-link" id="promoModalClose" type="button">
-          <span class="lang-en">Close</span><span class="lang-ko">닫기</span>
+          <span class="promo-en">Close</span><span class="promo-ko">닫기</span>
         </button>
       </div>
     </div>
@@ -968,7 +972,7 @@
   </div>
 </div>
 
-<script src="js/main.js?v=23"></script>
+<script src="js/main.js?v=24"></script>
 <script src="js/xmas.js?v=2"></script>
 </body>
 </html>
