@@ -299,3 +299,42 @@ html[data-lang="ko"] .menu-tab > .lang-ko,
 html[data-lang="ko"] .menu-subhead > .lang-ko { letter-spacing: 0.04em; }
 html[data-lang="ko"] .menu-tab > .lang-ko .mi-kr,
 html[data-lang="ko"] .menu-subhead > .lang-ko .mi-kr { letter-spacing: 0.02em; }
+
+/* ---------- Mini golf strip (between Private Rooms and Practice Bays) ---------- */
+.minigolf-strip {
+  position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px;
+  background: linear-gradient(160deg, var(--green-700), var(--green-900) 70%);
+  border: 1px solid rgba(183,155,104,0.4); border-radius: 10px;
+  padding: 20px 30px; box-shadow: var(--shadow-soft);
+}
+.minigolf-strip .mg-new {
+  position: absolute; top: -10px; left: 24px; padding: 2px 10px; border-radius: 999px;
+  font-family: var(--font-accent); font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+  color: var(--green-900); background: var(--gold-light);
+}
+.minigolf-strip h3 { font-family: var(--font-head); font-size: clamp(18px, 2vw, 22px); color: var(--white); margin: 0; }
+.minigolf-strip p { flex: 1 1 200px; color: var(--muted); font-size: 13.5px; margin: 0; }
+.minigolf-strip .mg-price { font-family: var(--font-head); font-size: clamp(17px, 2vw, 21px); font-weight: 800; color: var(--gold-light); white-space: nowrap; }
+.minigolf-strip .mg-price em { font-style: normal; font-weight: 400; margin: 0 8px; opacity: .7; }
+.rates-note-pay { margin-top: 26px; }
+@media (max-width: 700px) {
+  .minigolf-strip { padding: 22px 20px 18px; }
+  .minigolf-strip .mg-price { flex: 1 0 100%; }
+}
+.membership-sub .ms-price { flex-direction: column; align-items: flex-start; gap: 4px; }
+
+/* ---------- Rates on phones: bigger, easier to read (guest price stays small) ---------- */
+@media (max-width: 780px) {
+  .rt-cell.rt-label { font-size: 19px; font-weight: 500; padding: 0 0 8px; }
+  .rt-cell.rt-label small { font-size: 13.5px; margin-top: 3px; }
+  .rt-row:not(.rt-head) { padding: 18px 0 6px; }
+  .rt-cell.rt-price { padding: 12px 0; align-items: center; }
+  .rt-period-tag { font-size: 14px; letter-spacing: 0.01em; text-transform: none; color: rgba(245,241,230,0.82); margin-bottom: 6px; }
+  .rp-guest { font-size: 13px; }
+  .rp-member { font-size: 25px; }
+  .rate-card { padding: 28px 22px 20px; }
+  .rate-card-head p { font-size: 14px; }
+}
+
+/* Member price in a clean angular font (Chakra Petch) — Hangul falls back to SUIT */
+.rp-member { font-family: "Chakra Petch", var(--font-head), "SUIT Variable", sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.01em; }

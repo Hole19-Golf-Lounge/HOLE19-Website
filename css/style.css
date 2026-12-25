@@ -888,6 +888,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; line-height: 1
 
 .rate-table { display: grid; }
 .rate-table-3col { grid-template-columns: 1.3fr 1fr 1fr 1fr; }
+.rate-table-2col { grid-template-columns: 1fr 1fr 1fr; }
 .rt-row { display: contents; }
 .rt-cell { padding: 16px 8px; border-top: 1px solid rgba(245,241,230,0.12); text-align: center; }
 .rt-row.rt-head .rt-cell { border-top: none; padding-bottom: 14px; }
@@ -1141,7 +1142,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; line-height: 1
   .menu-tabs-break { display: none; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 34px; }
 
-  .rate-table-3col { grid-template-columns: 1fr; }
+  .rate-table-3col, .rate-table-2col { grid-template-columns: 1fr; }
   .rt-row { display: block; }
   .rt-row.rt-head { display: none; }
   .rt-row:not(.rt-head) { padding: 14px 0 4px; border-top: 1px solid rgba(245,241,230,0.15); }
